@@ -28,3 +28,7 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Page sections live in `src/components/<section>/` with their content in a separate `*-data.ts` file, so copy can change without touching layout.
+- The Services carousel autoplay advances from the gold progress bar's `animationend`, so pausing the animation (hover/focus/hidden tab) pauses autoplay with no separate timer.

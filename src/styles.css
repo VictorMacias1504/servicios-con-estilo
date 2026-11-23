@@ -1,9 +1,6 @@
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
- * - Keep every @import in this top block, above @theme and the rest of the file. Install an
- *   npm package before @importing its CSS. Never @import a remote URL (web fonts, CDN CSS): the
- *   build resolves @import from the filesystem. Load those with a <link> in the head() of
- *   src/routes/__root.tsx and name the family in a --font-* token in @theme inline below.
+ * Keep every @import in this top block. Web fonts load via <link> in src/routes/__root.tsx.
  */
 @import "tailwindcss" source(none);
 @source "../src";
@@ -11,25 +8,11 @@
 
 @custom-variant dark (&:is(.dark *));
 
-/*
- * Design system definition.
- *
- * The design lives in this file: oklch color tokens on the shadcn variables
- * (--background, --foreground, --primary, --secondary, --muted, --accent, ...) plus
- * new tokens as needed, font tokens, and custom styles and animations.
- *
- * The @theme inline block maps CSS custom properties to Tailwind utility
- * classes (e.g. --color-primary -> bg-primary, text-primary).
- *
- * The :root and .dark blocks define the actual color values using oklch.
- * All colors MUST use oklch format.
- *
- * To add a new semantic color:
- * 1. Add the variable to :root (light value) and .dark (dark value)
- * 2. Register it in @theme inline as --color-<name>: var(--<name>)
- */
-
+/* EDUCOSTA design system — brand palette (oklch from the brand hex values) */
 @theme inline {
+  --font-sans: "Red Hat Display", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Red Hat Display", ui-sans-serif, system-ui, sans-serif;
+
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -70,86 +53,180 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+
+  --color-edu-white: var(--edu-white);
+  --color-edu-red: var(--edu-red);
+  --color-edu-red-hover: var(--edu-red-hover);
+  --color-edu-red-deep: var(--edu-red-deep);
+  --color-edu-dark: var(--edu-dark);
+  --color-edu-gold: var(--edu-gold);
+  --color-edu-gold-bright: var(--edu-gold-bright);
+  --color-edu-gray: var(--edu-gray);
+  --color-edu-silver: var(--edu-silver);
+  --color-edu-paper: var(--edu-paper);
+  --color-edu-green: var(--edu-green);
+
+  --shadow-edu-card: var(--shadow-card);
+  --shadow-edu-button: var(--shadow-button);
+  --shadow-edu-gold: var(--shadow-gold);
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
-  --destructive: oklch(0.577 0.245 27.325);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
-  --chart-1: oklch(0.646 0.222 41.116);
-  --chart-2: oklch(0.6 0.118 184.704);
-  --chart-3: oklch(0.398 0.07 227.392);
-  --chart-4: oklch(0.828 0.189 84.429);
-  --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
-}
+  --radius: 0.5rem;
 
-.dark {
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
-  --destructive: oklch(0.704 0.191 22.216);
-  --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
-  --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  /* Brand */
+  --edu-white: oklch(1 0 0);
+  --edu-red: oklch(0.503 0.195 27.01); /* #BA141A */
+  --edu-red-hover: oklch(0.447 0.172 26.82); /* #9E1116 */
+  --edu-red-deep: oklch(0.309 0.112 24.71); /* CUC gradient end */
+  --edu-dark: oklch(0.23 0.004 106.69); /* #1D1D1B */
+  --edu-gold: oklch(0.728 0.138 89.73); /* #C9A227 */
+  --edu-gold-bright: oklch(0.872 0.176 93.47); /* #FCD116 */
+  --edu-gray: oklch(0.464 0 0); /* #595959 */
+  --edu-silver: oklch(0.845 0 0); /* #CCCCCC */
+  --edu-paper: oklch(0.962 0.011 84.58);
+  --edu-green: oklch(0.52 0.15 150);
+
+  --gradient-cuc: linear-gradient(135deg, var(--edu-red) 0%, oklch(0.42 0.16 26) 55%, var(--edu-red-deep) 100%);
+  --shadow-card: 0 40px 80px -30px oklch(0.23 0.004 106.69 / 0.45), 0 12px 24px -12px oklch(0.309 0.112 24.71 / 0.25);
+  --shadow-button: 0 10px 24px -10px oklch(0.503 0.195 27.01 / 0.6);
+  --shadow-gold: 0 10px 24px -10px oklch(0.728 0.138 89.73 / 0.7);
+
+  /* shadcn mapping */
+  --background: var(--edu-white);
+  --foreground: var(--edu-dark);
+  --card: var(--edu-white);
+  --card-foreground: var(--edu-dark);
+  --popover: var(--edu-white);
+  --popover-foreground: var(--edu-dark);
+  --primary: var(--edu-red);
+  --primary-foreground: var(--edu-white);
+  --secondary: var(--edu-paper);
+  --secondary-foreground: var(--edu-dark);
+  --muted: var(--edu-paper);
+  --muted-foreground: var(--edu-gray);
+  --accent: var(--edu-gold);
+  --accent-foreground: var(--edu-dark);
+  --destructive: oklch(0.577 0.245 27.325);
+  --destructive-foreground: var(--edu-white);
+  --border: oklch(0.91 0.012 85);
+  --input: oklch(0.91 0.012 85);
+  --ring: var(--edu-gold);
+  --chart-1: var(--edu-red);
+  --chart-2: var(--edu-gold);
+  --chart-3: var(--edu-gold-bright);
+  --chart-4: var(--edu-green);
+  --chart-5: var(--edu-gray);
+  --sidebar: var(--edu-paper);
+  --sidebar-foreground: var(--edu-dark);
+  --sidebar-primary: var(--edu-red);
+  --sidebar-primary-foreground: var(--edu-white);
+  --sidebar-accent: var(--edu-paper);
+  --sidebar-accent-foreground: var(--edu-dark);
+  --sidebar-border: oklch(0.91 0.012 85);
+  --sidebar-ring: var(--edu-gold);
 }
 
 @layer base {
   * {
     border-color: var(--color-border);
   }
-
+  html {
+    scroll-behavior: smooth;
+  }
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+}
+
+/* ---------- Servicios ---------- */
+
+@utility bg-cuc {
+  background-image: var(--gradient-cuc);
+}
+
+/* Thin editorial ruling lines over the red band, like the hero */
+@utility bg-ruled {
+  background-image: repeating-linear-gradient(
+    180deg,
+    oklch(1 0 0 / 0.05) 0px,
+    oklch(1 0 0 / 0.05) 1px,
+    transparent 1px,
+    transparent 44px
+  );
+}
+
+@utility text-outline-gold {
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--edu-gold);
+}
+
+/* Duotone photo: grayscale image toned with brand red, like the hero */
+@utility svc-photo {
+  filter: grayscale(1) contrast(1.08) brightness(0.92);
+  transform: scale(1.08);
+  transition: transform 1.6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+@utility svc-photo-tone {
+  background:
+    linear-gradient(200deg, oklch(0.503 0.195 27.01 / 0.05) 30%, oklch(0.309 0.112 24.71 / 0.85) 100%),
+    linear-gradient(0deg, oklch(0.503 0.195 27.01 / 0.35), oklch(0.503 0.195 27.01 / 0.35));
+  mix-blend-mode: multiply;
+}
+
+/* Red bookmark ribbon — kept from the original Servicios cards */
+@utility svc-ribbon {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 50% 78%, 0 100%);
+}
+
+.svc-slide[data-active="true"] .svc-photo {
+  transform: scale(1);
+}
+
+.svc-slide .svc-reveal {
+  opacity: 0;
+  transform: translateY(18px);
+  transition:
+    opacity 0.6s ease,
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+
+.svc-slide[data-active="true"] .svc-reveal {
+  opacity: 1;
+  transform: none;
+}
+.svc-slide[data-active="true"] .svc-reveal:nth-child(2) { transition-delay: 0.08s; }
+.svc-slide[data-active="true"] .svc-reveal:nth-child(3) { transition-delay: 0.16s; }
+.svc-slide[data-active="true"] .svc-reveal:nth-child(4) { transition-delay: 0.24s; }
+.svc-slide[data-active="true"] .svc-reveal:nth-child(5) { transition-delay: 0.32s; }
+.svc-slide[data-active="true"] .svc-reveal:nth-child(6) { transition-delay: 0.4s; }
+
+@keyframes svc-progress {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
+.svc-progress {
+  transform-origin: left;
+  animation: svc-progress var(--svc-duration, 7s) linear forwards;
+}
+
+[data-paused="true"] .svc-progress {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .svc-photo,
+  .svc-slide .svc-reveal {
+    transition: none;
+    transform: none;
+  }
+  .svc-progress {
+    animation: none;
+    transform: scaleX(1);
   }
 }
