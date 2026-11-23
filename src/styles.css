@@ -221,27 +221,6 @@
   animation-play-state: paused;
 }
 
-/* Shaded content panel: the photo shows through as a soft veil.
-   Tune the whole effect with --svc-panel-a (white coverage). */
-.svc-panel {
-  --svc-panel-a: 84%;
-  background: linear-gradient(
-    100deg,
-    color-mix(in oklab, var(--edu-white) calc(var(--svc-panel-a) - 9%), transparent) 0%,
-    color-mix(in oklab, var(--edu-white) var(--svc-panel-a), transparent) 46%,
-    color-mix(in oklab, var(--edu-white) calc(var(--svc-panel-a) + 4%), transparent) 100%
-  );
-  backdrop-filter: blur(16px) saturate(1.08);
-  -webkit-backdrop-filter: blur(16px) saturate(1.08);
-  box-shadow: inset 1px 0 0 oklch(1 0 0 / 0.55);
-}
-
-@media (min-width: 640px) {
-  .svc-panel {
-    --svc-panel-a: 72%;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .svc-photo,
   .svc-slide .svc-reveal {
