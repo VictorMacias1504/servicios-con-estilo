@@ -148,10 +148,10 @@ export function ServicesSection() {
                 aria-hidden={i !== index}
                 inert={i !== index}
                 data-active={i === index}
-                className="svc-slide grid w-full shrink-0 sm:min-h-[clamp(18rem,55svh,26rem)] sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
+                className="svc-slide relative grid w-full shrink-0 sm:min-h-[clamp(18rem,55svh,26rem)] sm:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:grid-cols-[minmax(0,1fr)_minmax(0,1.1fr)]"
               >
-                {/* Photo */}
-                <figure className="relative h-[clamp(7rem,19svh,12rem)] overflow-hidden bg-edu-dark sm:h-auto">
+                {/* Photo — full bleed, the content panel floats over it */}
+                <figure className="absolute inset-0 overflow-hidden bg-edu-dark">
                   <img
                     src={s.image}
                     alt={s.imageAlt}
@@ -172,8 +172,11 @@ export function ServicesSection() {
                   </span>
                 </figure>
 
-                {/* Content */}
-                <div className="relative flex flex-col justify-center bg-card px-5 pb-5 pt-6 sm:px-6 sm:py-6 md:px-9 md:py-7 lg:px-10 short:md:py-6">
+                {/* Keeps the photo strip visible on small screens */}
+                <div aria-hidden className="h-[clamp(7rem,19svh,12rem)] sm:hidden" />
+
+                {/* Content — soft shaded panel over the photo */}
+                <div className="svc-panel relative flex flex-col justify-center px-5 pb-5 pt-6 sm:col-start-2 sm:px-6 sm:py-6 md:px-9 md:py-7 lg:px-10 short:md:py-6">
                   <span
                     aria-hidden
                     className="svc-ribbon absolute right-5 top-0 flex h-11 w-9 items-start justify-center bg-primary pt-2 font-display text-xs font-black text-primary-foreground md:right-8"
