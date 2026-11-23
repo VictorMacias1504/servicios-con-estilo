@@ -30,7 +30,8 @@ const buttonVariants = cva(
         lg: "h-10 rounded-md px-8",
         icon: "h-9 w-9",
         cta: "h-12 px-6 text-sm font-semibold tracking-wide",
-        round: "h-12 w-12 [&_svg]:size-5",
+        ctaCompact: "h-10 px-4 text-[0.8rem] font-semibold tracking-wide md:h-11 md:px-5 md:text-sm",
+        round: "h-10 w-10 md:h-11 md:w-11 [&_svg]:size-5",
       },
     },
     defaultVariants: {

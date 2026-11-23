@@ -7,6 +7,8 @@
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
+/* Short screens (laptops, landscape phones): tighten vertical spacing */
+@custom-variant short (@media (max-height: 780px));
 
 /* EDUCOSTA design system — brand palette (oklch from the brand hex values) */
 @theme inline {
