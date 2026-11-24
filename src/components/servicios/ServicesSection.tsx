@@ -201,7 +201,7 @@ export function ServicesSection() {
                   <div aria-hidden className="svc-reveal mt-4 h-px w-full bg-border md:mt-5 short:md:mt-4" />
                   <div className="svc-reveal mt-4 flex flex-wrap gap-2 md:gap-3">
                     <Button asChild variant="edu" size="ctaCompact">
-                      <a href="#contacto">
+                      <a href="/contacto">
                         Solicitar servicio <ArrowRight />
                       </a>
                     </Button>
