@@ -8,21 +8,33 @@ import { services } from "./services-data";
 const AUTOPLAY_MS = 7000;
 
 export function ServicesSection() {
-  const [index, setIndex] = useState(0);
+  const [pos, setPos] = useState(0);
+  const [start, setStart] = useState(0);
   const [paused, setPaused] = useState(false);
   const [cycle, setCycle] = useState(0);
   const dragStart = useRef<number | null>(null);
   const total = services.length;
 
+  const mod = (n: number) => ((n % total) + total) % total;
+  const index = mod(pos);
+  // Unbounded position: tabs show a sliding window of 3 that loops forever
+  const goPos = useCallback((p: number) => {
+    setPos(p);
+    setStart((s) => (p > s + 2 ? p - 2 : p < s ? p : s));
+    setCycle((c) => c + 1);
+  }, []);
   const goTo = useCallback(
     (i: number) => {
-      setIndex(((i % total) + total) % total);
-      setCycle((c) => c + 1);
+      let d = mod(i - pos);
+      if (d > total / 2) d -= total;
+      goPos(pos + d);
     },
-    [total],
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [pos, total, goPos],
   );
-  const next = useCallback(() => goTo(index + 1), [goTo, index]);
-  const prev = useCallback(() => goTo(index - 1), [goTo, index]);
+  const next = useCallback(() => goPos(pos + 1), [goPos, pos]);
+  const prev = useCallback(() => goPos(pos - 1), [goPos, pos]);
+  const windowTabs = [0, 1, 2].map((k) => ({ p: start + k, s: services[mod(start + k)]! }));
 
   // Pause autoplay when the tab is hidden
   useEffect(() => {
@@ -81,15 +93,17 @@ export function ServicesSection() {
 
           {/* Service tabs */}
           <div role="tablist" aria-label="Servicios" className="mt-5 grid grid-cols-3 gap-2 md:gap-4 short:mt-4">
-            {services.map((s, i) => (
+            {windowTabs.map(({ p, s }) => {
+              const i = p === pos ? index : -1;
+              return (
               <button
-                key={s.number}
+                key={p}
                 role="tab"
                 aria-selected={i === index}
                 aria-controls={`servicio-${s.number}`}
-                onClick={() => goTo(i)}
+                onClick={() => goPos(p)}
                 className={cn(
-                  "group flex min-w-0 flex-col items-start gap-1 border-t-2 pt-2 text-left transition-colors",
+                  "svc-tab group flex min-w-0 flex-col items-start gap-1 border-t-2 pt-2 text-left transition-colors",
                   i === index
                     ? "border-edu-gold"
                     : "border-primary-foreground/20 hover:border-primary-foreground/60",
@@ -112,7 +126,8 @@ export function ServicesSection() {
                   {s.title}
                 </span>
               </button>
-            ))}
+              );
+            })}
           </div>
         </div>
       </div>

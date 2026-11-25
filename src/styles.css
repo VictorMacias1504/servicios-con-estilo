@@ -232,3 +232,7 @@
     transform: scaleX(1);
   }
 }
+
+.svc-tab { animation: svc-tab-in 0.45s ease both; }
+@keyframes svc-tab-in { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .svc-tab { animation: none; } }
