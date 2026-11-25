@@ -1,5 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 
+import { ContactSection } from "@/components/contacto/ContactSection";
 import { ServicesSection } from "@/components/servicios/ServicesSection";
 
 export const Route = createFileRoute("/")({
@@ -27,6 +28,7 @@ function Index() {
   return (
     <main className="min-h-screen bg-background">
       <ServicesSection />
+      <ContactSection />
     </main>
   );
 }
