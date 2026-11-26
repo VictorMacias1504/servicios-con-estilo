@@ -6,3 +6,4 @@
 - [x] Entregar paquete v3 (7 servicios en bucle) para guardar
 - [x] Sección Libros: 3 filas en carrusel (1 y 3 a la izquierda, 2 a la derecha), 10 libros con enlace
 - [x] Distintivo del logo en fila 2; filas sin libros repetidos, arrastre y pausa
+- [x] Franja de Servicios: fondo oscuro carbón con brillo dorado (preview + paquete v4)

@@ -150,6 +150,14 @@
   background-image: var(--gradient-cuc);
 }
 
+/* Dark carbon band with a soft gold glow, like the CTA section */
+@utility bg-edu-night {
+  background-color: var(--edu-dark);
+  background-image:
+    radial-gradient(55rem 28rem at 100% -10%, oklch(0.728 0.138 89.73 / 0.18), transparent 65%),
+    radial-gradient(45rem 22rem at 8% 110%, oklch(0.309 0.112 24.71 / 0.3), transparent 70%);
+}
+
 /* Thin editorial ruling lines over the red band, like the hero */
 @utility bg-ruled {
   background-image: repeating-linear-gradient(

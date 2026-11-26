@@ -63,7 +63,7 @@ export function ServicesSection() {
   return (
     <section id="servicios" aria-labelledby="servicios-title" className="relative bg-background">
       {/* Red band */}
-      <div className="bg-cuc relative overflow-hidden pb-24 pt-8 text-primary-foreground md:pb-28 md:pt-12 short:pb-22 short:pt-7">
+      <div className="bg-edu-night relative overflow-hidden pb-24 pt-8 text-primary-foreground md:pb-28 md:pt-12 short:pb-22 short:pt-7">
         <div aria-hidden className="bg-ruled absolute inset-0" />
         <span
           aria-hidden
