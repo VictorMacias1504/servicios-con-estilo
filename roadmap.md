@@ -5,4 +5,4 @@
 - [x] Quitar Contacto; 7 servicios con pestañas de 3 en 3 en bucle
 - [x] Entregar paquete v3 (7 servicios en bucle) para guardar
 - [x] Sección Libros: 3 filas en carrusel (1 y 3 a la izquierda, 2 a la derecha), 10 libros con enlace
-- [ ] Poner el logo real en la fila 2 (el ZIP llegó vacío)
+- [x] Distintivo del logo en fila 2; filas sin libros repetidos, arrastre y pausa

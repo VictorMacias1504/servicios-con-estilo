@@ -238,15 +238,6 @@
 @media (prefers-reduced-motion: reduce) { .svc-tab { animation: none; } }
 
 /* ---------- Libros ---------- */
-@keyframes books-marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-.books-track { animation: books-marquee 60s linear infinite; }
-.books-track-reverse { animation-direction: reverse; animation-duration: 70s; }
-.books-row:hover .books-track,
-.books-row:focus-within .books-track { animation-play-state: paused; }
 .books-fade {
   mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
-}
-@media (prefers-reduced-motion: reduce) {
-  .books-track { animation: none; }
-  .books-row { overflow-x: auto; }
 }

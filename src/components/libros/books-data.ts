@@ -25,5 +25,5 @@ export const books: Book[] = [
   { id: "4157", title: "La playa: instrucciones para el uso seguro", author: "Enzo Pranzini", year: "2017", cover: c4157.url, href: "https://hdl.handle.net/11323/4157" },
 ];
 
-const rotate = (n: number) => [...books.slice(n), ...books.slice(0, n)];
-export const bookRows = [rotate(0), rotate(3), rotate(6)];
+// Each book appears in only one row
+export const bookRows = [books.slice(0, 4), books.slice(4, 7), books.slice(7)];
