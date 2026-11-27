@@ -17,6 +17,8 @@ const buttonVariants = cva(
         ghost: "hover:bg-accent hover:text-accent-foreground",
         link: "text-primary underline-offset-4 hover:underline",
         edu: "rounded-sm bg-primary text-primary-foreground shadow-edu-button transition-all duration-300 hover:-translate-y-0.5 hover:bg-edu-red-hover",
+        eduInvert:
+          "rounded-sm bg-edu-white text-edu-dark shadow-edu-card transition-all duration-300 hover:-translate-y-0.5 hover:bg-edu-white/90",
         eduOutline:
           "rounded-sm border border-edu-dark/20 bg-transparent text-edu-dark transition-all duration-300 hover:border-edu-gold hover:text-edu-red",
         eduRound:

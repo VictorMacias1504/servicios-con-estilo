@@ -23,7 +23,7 @@ function BookCard({ book }: { book: Book }) {
 
 function FeaturedBookSlot({ number }: { number: string }) {
   return (
-    <article className="relative flex items-center gap-4 overflow-hidden rounded-lg border border-edu-gold/60 bg-edu-white p-4 shadow-edu-gold md:gap-5 md:p-5">
+    <article className="relative flex items-center gap-4 overflow-hidden rounded-lg border border-edu-gold/60 bg-edu-white p-4 shadow-edu-card md:gap-5 md:p-5">
       <div aria-hidden className="relative flex aspect-[2/3] w-20 shrink-0 items-center justify-center rounded-sm bg-edu-dark md:w-24">
         <div className="absolute inset-2 border border-edu-gold/50" />
         <Star className="h-8 w-8 fill-edu-gold text-edu-gold" />
@@ -133,33 +133,33 @@ const COPIES = 4;
 
 export function BooksSection() {
   return (
-    <section id="libros" aria-labelledby="libros-title" className="relative overflow-hidden bg-edu-white py-14 md:py-20">
+    <section id="libros" aria-labelledby="libros-title" className="bg-edu-redband relative overflow-hidden py-14 text-edu-white md:py-20">
       <div className="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end md:px-8">
         <div>
-          <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
+          <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-edu-gold">
             <span className="h-px w-10 bg-edu-gold" /> Nuestro catálogo
           </div>
-          <h2 id="libros-title" className="mt-3 font-display text-[clamp(1.6rem,4vw,2.9rem)] font-bold leading-[1.08] tracking-tight text-edu-dark">
-            Libros que <em className="font-medium text-primary">transforman</em> el conocimiento
+          <h2 id="libros-title" className="mt-3 font-display text-[clamp(1.6rem,4vw,2.9rem)] font-bold leading-[1.08] tracking-tight text-edu-white">
+            Libros que <em className="font-medium text-edu-gold">transforman</em> el conocimiento
           </h2>
         </div>
         <div>
-          <p className="text-sm leading-relaxed text-muted-foreground md:text-base">
+          <p className="text-sm leading-relaxed text-edu-white/80 md:text-base">
             Obras publicadas por EDUCOSTA, de acceso abierto. Pasa el cursor para detener una fila, arrástrala para recorrerla y haz clic en una portada para leerla.
           </p>
           <div className="mt-4 flex items-center gap-4">
-            <Button asChild variant="edu" size="ctaCompact">
+            <Button asChild variant="eduInvert" size="ctaCompact">
               <a href="https://repositorio.cuc.edu.co" target="_blank" rel="noopener noreferrer">Explorar el catálogo <ArrowUpRight /></a>
             </Button>
-            <span className="font-display text-sm font-bold text-edu-dark"><span className="text-2xl text-edu-gold">{books.length}</span> títulos</span>
+            <span className="font-display text-sm font-bold text-edu-white"><span className="text-2xl text-edu-gold">{books.length}</span> títulos</span>
           </div>
         </div>
       </div>
 
       <div className="mx-auto mt-8 max-w-6xl px-5 md:mt-10 md:px-8">
-        <div className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-edu-dark">
+        <div className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-edu-white">
           <Star className="h-4 w-4 fill-edu-gold text-edu-gold" /> Libros estrella
-          <span aria-hidden className="h-px flex-1 bg-edu-gold/40" />
+          <span aria-hidden className="h-px flex-1 bg-edu-gold/50" />
         </div>
         <div className="grid gap-4 md:grid-cols-2">
           {featuredBookSlots.map((slot) => <FeaturedBookSlot key={slot.id} number={slot.number} />)}
