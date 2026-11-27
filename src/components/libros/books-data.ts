@@ -25,5 +25,11 @@ export const books: Book[] = [
   { id: "4157", title: "La playa: instrucciones para el uso seguro", author: "Enzo Pranzini", year: "2017", cover: c4157.url, href: "https://hdl.handle.net/11323/4157" },
 ];
 
-// Each book appears in only one row
-export const bookRows = [books.slice(0, 4), books.slice(4, 7), books.slice(7)];
+// Each book appears in only one of the two rows
+export const bookRows = [books.slice(0, 5), books.slice(5)];
+
+// The user will provide the two repository links and covers for these featured books
+export const featuredBookSlots = [
+  { id: "star-01", number: "01" },
+  { id: "star-02", number: "02" },
+];

@@ -1,8 +1,8 @@
 import { useEffect, useRef, type MouseEvent, type PointerEvent } from "react";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Star } from "lucide-react";
 
 import { Button } from "@/components/ui/button";
-import { bookRows, books, type Book } from "./books-data";
+import { bookRows, books, featuredBookSlots, type Book } from "./books-data";
 
 function BookCard({ book }: { book: Book }) {
   return (
@@ -21,24 +21,33 @@ function BookCard({ book }: { book: Book }) {
   );
 }
 
-/* Brand badge (not a book): recreated from the EDUCOSTA logo */
-function LogoBadge() {
+function FeaturedBookSlot({ number }: { number: string }) {
   return (
-    <div aria-label="EDUCOSTA, Editorial Universitaria de la Costa" role="img" className="flex aspect-[2/3] w-[clamp(7.5rem,13vw,10.5rem)] shrink-0 flex-col items-center justify-center gap-3 rounded-full border-2 border-edu-gold bg-card px-3 shadow-edu-gold">
-      <svg viewBox="0 0 100 100" className="h-12 w-12 text-primary md:h-16 md:w-16" aria-hidden>
-        <path fill="currentColor" fillRule="evenodd" d="M12 0h22v34a20 20 0 1 0 32 0V0h22a12 12 0 0 1 12 12v76a12 12 0 0 1-12 12H12A12 12 0 0 1 0 88V12A12 12 0 0 1 12 0Z M50 44a14 14 0 1 1 0 28a14 14 0 1 1 0-28Z" />
-      </svg>
-      <div className="text-center leading-none">
-        <p className="font-display text-base font-medium tracking-tight text-primary md:text-xl">EDUCOSTA</p>
-        <p className="mt-1 text-[0.45rem] uppercase tracking-wide text-primary md:text-[0.55rem]">Editorial Universitaria<br />de la Costa</p>
+    <article className="relative flex items-center gap-4 overflow-hidden rounded-lg border border-edu-gold/60 bg-edu-white p-4 shadow-edu-gold md:gap-5 md:p-5">
+      <div aria-hidden className="relative flex aspect-[2/3] w-20 shrink-0 items-center justify-center rounded-sm bg-edu-dark md:w-24">
+        <div className="absolute inset-2 border border-edu-gold/50" />
+        <Star className="h-8 w-8 fill-edu-gold text-edu-gold" />
+        <span className="absolute bottom-3 text-[0.45rem] font-semibold uppercase tracking-[0.2em] text-edu-white">EDUCOSTA</span>
       </div>
-    </div>
+      <div className="min-w-0">
+        <div className="flex items-center gap-2 text-[0.65rem] font-semibold uppercase tracking-[0.2em] text-edu-gold">
+          <Star className="h-3.5 w-3.5 fill-edu-gold" /> Selección editorial
+        </div>
+        <h3 className="mt-2 font-display text-xl font-bold tracking-tight text-edu-dark md:text-2xl">
+          Libro estrella <span className="text-primary">{number}</span>
+        </h3>
+        <p className="mt-2 text-xs leading-relaxed text-muted-foreground md:text-sm">
+          Un lugar de honor para una obra esencial del catálogo.
+        </p>
+        <p className="mt-3 text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-primary">Portada y enlace próximamente</p>
+      </div>
+    </article>
   );
 }
 
 const SPEED = 40; // px per second
 
-function Row({ items, reverse, withLogo }: { items: Book[]; reverse?: boolean; withLogo?: boolean }) {
+function Row({ items, reverse }: { items: Book[]; reverse?: boolean }) {
   const viewport = useRef<HTMLDivElement>(null);
   const track = useRef<HTMLDivElement>(null);
   const offset = useRef(0);
@@ -92,7 +101,6 @@ function Row({ items, reverse, withLogo }: { items: Book[]; reverse?: boolean; w
     if (drag.current?.moved) e.preventDefault();
   };
 
-  const list = withLogo ? [...items.slice(0, 1), "logo" as const, ...items.slice(1)] : items;
   // Enough copies of the same row to fill wide screens; no book is shared between rows
   const copies = Array.from({ length: COPIES }, (_, c) => c);
 
@@ -108,12 +116,12 @@ function Row({ items, reverse, withLogo }: { items: Book[]; reverse?: boolean; w
       onPointerMove={onPointerMove}
       onPointerUp={endDrag}
       onClickCapture={onClickCapture}
-      className="cursor-grab touch-pan-y select-none overflow-hidden py-3 active:cursor-grabbing"
+      className="books-fade cursor-grab touch-pan-y select-none overflow-hidden py-3 active:cursor-grabbing"
     >
       <div ref={track} className="flex w-max will-change-transform">
         {copies.map((c) => (
           <div key={c} className="flex shrink-0 gap-4 pr-4 md:gap-6 md:pr-6" aria-hidden={c > 0 || undefined} inert={c > 0 || undefined}>
-            {list.map((b) => (b === "logo" ? <LogoBadge key="logo" /> : <BookCard key={b.id} book={b} />))}
+            {items.map((book) => <BookCard key={book.id} book={book} />)}
           </div>
         ))}
       </div>
@@ -125,8 +133,7 @@ const COPIES = 4;
 
 export function BooksSection() {
   return (
-    <section id="libros" aria-labelledby="libros-title" className="relative overflow-hidden bg-edu-paper py-14 md:py-20">
-      <div aria-hidden className="absolute inset-x-0 top-0 h-1.5 bg-cuc" />
+    <section id="libros" aria-labelledby="libros-title" className="relative overflow-hidden bg-edu-white py-14 md:py-20">
       <div className="mx-auto grid max-w-6xl gap-5 px-5 md:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] md:items-end md:px-8">
         <div>
           <div className="flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.3em] text-primary">
@@ -149,10 +156,23 @@ export function BooksSection() {
         </div>
       </div>
 
-      <div className="books-fade mt-8 md:mt-12">
-        <Row items={bookRows[0]!} />
-        <Row items={bookRows[1]!} reverse withLogo />
-        <Row items={bookRows[2]!} />
+      <div className="mx-auto mt-8 max-w-6xl px-5 md:mt-10 md:px-8">
+        <div className="mb-4 flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.24em] text-edu-dark">
+          <Star className="h-4 w-4 fill-edu-gold text-edu-gold" /> Libros estrella
+          <span aria-hidden className="h-px flex-1 bg-edu-gold/40" />
+        </div>
+        <div className="grid gap-4 md:grid-cols-2">
+          {featuredBookSlots.map((slot) => <FeaturedBookSlot key={slot.id} number={slot.number} />)}
+        </div>
+      </div>
+
+      <div className="mx-auto mt-8 max-w-6xl space-y-5 px-5 md:mt-10 md:space-y-6 md:px-8">
+        <div className="overflow-hidden rounded-md border-2 border-primary bg-edu-white">
+          <Row items={bookRows[0]!} />
+        </div>
+        <div className="overflow-hidden rounded-md border-2 border-primary bg-edu-white">
+          <Row items={bookRows[1]!} reverse />
+        </div>
       </div>
     </section>
   );

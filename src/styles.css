@@ -246,6 +246,7 @@
 @media (prefers-reduced-motion: reduce) { .svc-tab { animation: none; } }
 
 /* ---------- Libros ---------- */
+/* The fade lives inside each red frame, aligned with the section header */
 .books-fade {
-  mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent);
 }
