@@ -167,20 +167,6 @@
     linear-gradient(180deg, oklch(0.503 0.195 27.01) 0%, oklch(0.447 0.172 26.82) 100%);
 }
 
-/* Golden seam between sections: a metallic gold band with a bright sheen in the middle */
-@utility bg-edu-gold-seam {
-  background-color: var(--edu-gold);
-  background-image: linear-gradient(
-    90deg,
-    oklch(0.55 0.11 85) 0%,
-    var(--edu-gold) 18%,
-    var(--edu-gold-bright) 50%,
-    var(--edu-gold) 82%,
-    oklch(0.55 0.11 85) 100%
-  );
-  box-shadow: 0 0 26px -6px oklch(0.728 0.138 89.73 / 0.6);
-}
-
 /* Thin editorial ruling lines over the red band, like the hero */
 @utility bg-ruled {
   background-image: repeating-linear-gradient(
