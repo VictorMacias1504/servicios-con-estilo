@@ -11,3 +11,4 @@
 - [x] Libros: alinear dos marcos rojos al encabezado y contener el degradado dentro de ellos
 - [x] Libros: preparar dos destacados estrella y entregar paquete independiente
 - [ ] Completar portadas y enlaces de los libros estrella (bloqueado: el usuario enviará los dos enlaces)
+- [x] Libros: quitar el borde rojo de las dos filas del carrusel (preview + paquete v2)
