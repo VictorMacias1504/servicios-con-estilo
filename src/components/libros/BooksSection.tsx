@@ -167,10 +167,10 @@ export function BooksSection() {
       </div>
 
       <div className="mx-auto mt-8 max-w-6xl space-y-5 px-5 md:mt-10 md:space-y-6 md:px-8">
-        <div className="overflow-hidden rounded-md bg-edu-white">
+        <div className="books-panel overflow-hidden rounded-md">
           <Row items={bookRows[0]!} />
         </div>
-        <div className="overflow-hidden rounded-md bg-edu-white">
+        <div className="books-panel overflow-hidden rounded-md">
           <Row items={bookRows[1]!} reverse />
         </div>
       </div>
