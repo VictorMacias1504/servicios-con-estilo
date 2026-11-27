@@ -12,3 +12,5 @@
 - [x] Libros: preparar dos destacados estrella y entregar paquete independiente
 - [ ] Completar portadas y enlaces de los libros estrella (bloqueado: el usuario enviará los dos enlaces)
 - [x] Libros: quitar el borde rojo de las dos filas del carrusel (preview + paquete v2)
+- [x] Sección Revistas: carrusel de una revista por pantalla, fondo blanco con degradado
+- [ ] Enlaces de cada revista (bloqueado: el usuario los enviará)

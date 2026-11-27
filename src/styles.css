@@ -273,3 +273,22 @@
     inset 0 1px 0 oklch(0.728 0.138 89.73 / 0.35),
     inset 0 -26px 38px -28px oklch(0.1 0 0 / 0.8);
 }
+
+/* ---------- Revistas ---------- */
+/* White section with a soft glow tinted by the active journal's cover */
+.jr-bg {
+  background-image:
+    radial-gradient(40rem 22rem at 85% 10%, color-mix(in oklab, var(--jr-tone) 16%, transparent), transparent 70%),
+    radial-gradient(36rem 20rem at 5% 95%, color-mix(in oklab, var(--jr-tone) 10%, transparent), transparent 70%);
+  transition: background-image 0.8s ease;
+}
+.jr-cover-panel {
+  background: linear-gradient(150deg, color-mix(in oklab, var(--jr-tone) 85%, white) 0%, var(--jr-tone) 55%, color-mix(in oklab, var(--jr-tone) 70%, black) 100%);
+}
+.jr-cover {
+  box-shadow: 0 30px 50px -22px oklch(0.1 0 0 / 0.65), 0 0 0 1px oklch(1 0 0 / 0.15);
+  transform: rotate(-2deg);
+  transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.jr-cover:hover { transform: rotate(0) translateY(-4px); }
+.jr-rule { background: linear-gradient(90deg, var(--jr-tone), var(--edu-gold)); }
